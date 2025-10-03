@@ -1,0 +1,10 @@
+services:
+  node-app:
+    image: 754897354l.dkr.com/712nodeapp:latest
+    container_name: "node-app"
+    ports:
+      - 3000:3000
+    enviroment:
+      - SERVICE=${SERVICE}
+      - USER_EMAIL=${USER_EMAIL}
+      - PASSWORD=${USER_PASSWORD}

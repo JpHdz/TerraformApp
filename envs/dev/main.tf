@@ -1,0 +1,23 @@
+provider "aws" {
+  access_key = var.aws_access_key
+  secret_key = var.aws_secret_key
+}
+
+module "vm-linux-server" {
+  source = "../../modules/vm"
+  aws_access_key = var.aws_access_key
+  aws_enviroment = var.aws_enviroment
+  aws_instance_type = var.aws_instance_type
+  aws_key_pair_name = var.aws_key_pair_name
+  aws_region = var.aws_region
+  aws_restaurant_sg = var.aws_restaurant_sg
+  aws_secret_key = var.aws_secret_key
+  aws_server_name = var.aws_server_name
+  node_app_service = var.node_app_service
+  node_app_email = var.node_app_email
+  node_app_password = var.node_app_password
+}
+
+output "vm-linux-server-ip" {
+  value = module.vm-linux-server.aws_instance_ip
+}
